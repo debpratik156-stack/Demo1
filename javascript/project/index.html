@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JSOdyssey - A premium, interactive JavaScript showcase and learning platform featuring live execution playgrounds, animated array and stack visualizers, coding challenges, and gamified achievements.">
+    <title>JSOdyssey | Learn JavaScript Interactively</title>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar">
+            <div>
+                <!-- Brand logo/name -->
+                <div class="brand-section">
+                    <div class="brand-logo">JS</div>
+                    <span class="brand-name">JSOdyssey</span>
+                </div>
+
+                <!-- Navigation links list -->
+                <nav>
+                    <ul class="nav-links">
+                        <li class="nav-item active" data-tab="dashboard">
+                            <button id="nav-btn-dashboard">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                                </svg>
+                                Dashboard
+                            </button>
+                        </li>
+                        <li class="nav-item" data-tab="lessons">
+                            <button id="nav-btn-lessons">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                                </svg>
+                                Interactive Lessons
+                            </button>
+                        </li>
+                        <li class="nav-item" data-tab="visualizers">
+                            <button id="nav-btn-visualizers">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
+                                </svg>
+                                Visualizers
+                            </button>
+                        </li>
+                        <li class="nav-item" data-tab="playground">
+                            <button id="nav-btn-playground">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                                </svg>
+                                Code Playground
+                            </button>
+                        </li>
+                        <li class="nav-item" data-tab="challenges">
+                            <button id="nav-btn-challenges">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.504-1.125-1.125-1.125h-2.25c-.621 0-1.125.504-1.125 1.125V18.75m9 0V16.5L12 3L3 16.5v2.25" />
+                                </svg>
+                                Challenge Arena
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Profile Summary Card in Footer -->
+            <div class="sidebar-footer">
+                <div class="user-progress-card">
+                    <div class="user-avatar-row">
+                        <div class="user-avatar" id="sidebar-avatar">JS</div>
+                        <div class="user-meta">
+                            <div class="user-name" id="sidebar-username">Explorer</div>
+                            <div class="user-level" id="sidebar-level">Lvl 1 - Syntax Scout</div>
+                        </div>
+                    </div>
+                    <div class="xp-bar-container">
+                        <div class="xp-bar-fill" id="sidebar-xp-fill"></div>
+                    </div>
+                    <div class="xp-text">
+                        <span id="sidebar-xp-text">0 XP</span>
+                        <span id="sidebar-xp-next">100 XP</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Viewport -->
+        <main class="main-content">
+            
+            <!-- Breadcrumbs, title panel and theme selector -->
+            <header class="content-header">
+                <div>
+                    <span class="lesson-breadcrumb" id="header-breadcrumb">Platform</span>
+                    <h1 class="page-title" id="header-title">Dashboard</h1>
+                </div>
+                <div class="theme-controls">
+                    <button class="theme-btn active" id="theme-btn-dark" data-theme-val="dark">Obsidian</button>
+                    <button class="theme-btn" id="theme-btn-cyberpunk" data-theme-val="cyberpunk">Cyberpunk</button>
+                    <button class="theme-btn" id="theme-btn-aurora" data-theme-val="aurora">Aurora</button>
+                </div>
+            </header>
+
+            <!-- --- SECTION 1: DASHBOARD TAB --- -->
+            <section class="content-panel active" id="panel-dashboard">
+                <div class="dashboard-grid">
+                    
+                    <!-- Welcome Banner -->
+                    <div class="glass-card welcome-banner">
+                        <h2>Welcome to your JSOdyssey! 🚀</h2>
+                        <p>Embark on an interactive expedition to master the core principles of JavaScript. Learn step-by-step, visualize variables and structures in real-time, sandbox your thoughts, and tackle coding algorithms!</p>
+                        <button class="btn-primary" id="dashboard-cta-btn">
+                            Resume Odyssey
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Left: Course Outline list -->
+                    <div class="glass-card">
+                        <div class="card-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.03 0 1.9.693 2.166 1.638m-7.377 12.408l1.5-1.5 3 3 5.25-5.25" />
+                            </svg>
+                            Curriculum Map
+                        </div>
+                        <div class="curriculum-quicklist" id="dashboard-curriculum-list">
+                            <!-- Injected dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right Column: User Stats and Badges -->
+                    <div class="glass-card" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div>
+                            <div class="card-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.283 8.283 0 013.937-2.886c.072-.024.14-.057.209-.09a8.252 8.252 0 012.216-1.41z" />
+                                </svg>
+                                Stats Overview
+                            </div>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-val" id="stat-xp">0</div>
+                                    <div class="stat-lbl">Total XP</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-val" id="stat-lessons">0/10</div>
+                                    <div class="stat-lbl">Lessons</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-val" id="stat-quizzes">0</div>
+                                    <div class="stat-lbl">Quizzes</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-val" id="stat-challenges">0</div>
+                                    <div class="stat-lbl">Arena</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.504-1.125-1.125-1.125h-2.25c-.621 0-1.125.504-1.125 1.125V18.75m9 0V16.5L12 3L3 16.5v2.25" />
+                                </svg>
+                                Unlocked Achievements
+                            </div>
+                            <div class="badges-container" id="dashboard-badges-container">
+                                <!-- Injected dynamically via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- --- SECTION 2: INTERACTIVE LESSONS TAB --- -->
+            <section class="content-panel" id="panel-lessons">
+                <div class="lessons-layout">
+                    
+                    <!-- Left: Navigation outline structure -->
+                    <div class="lesson-navigation-tree" id="lessons-navigation-tree">
+                        <!-- Injected dynamically via JS -->
+                    </div>
+
+                    <!-- Right: Active Lesson display & Quiz wrapper -->
+                    <div class="glass-card lesson-card">
+                        <div>
+                            <div class="lesson-title-area">
+                                <div>
+                                    <span class="lesson-breadcrumb" id="lesson-active-chapter">Chapter 1: Basics</span>
+                                    <h2 class="lesson-title" id="lesson-active-title">1.1 Introduction to Variables</h2>
+                                </div>
+                                <div class="lesson-xp-badge" id="lesson-xp-badge" style="font-size:0.8rem; background: var(--secondary-glow); border: 1px solid var(--secondary); padding: 0.25rem 0.65rem; border-radius: 4px; font-weight:700;">+25 XP</div>
+                            </div>
+
+                            <!-- Content text goes here -->
+                            <div class="lesson-body" id="lesson-active-body">
+                                <!-- Injected dynamically via JS -->
+                            </div>
+
+                            <!-- Live Quiz component container -->
+                            <div class="quiz-section" id="lesson-quiz-container">
+                                <h3 class="quiz-question" id="quiz-question-text">Test your understanding: What is the difference between let and const?</h3>
+                                <div class="quiz-options" id="quiz-options-wrapper">
+                                    <!-- Options injected via JS -->
+                                </div>
+                                <div class="quiz-feedback" id="quiz-feedback-box">
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Forward/Backward buttons layout -->
+                        <div class="lesson-footer-nav">
+                            <button class="btn-outline" id="lesson-btn-prev">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                                </svg>
+                                Previous
+                            </button>
+                            <button class="btn-primary" id="lesson-btn-next">
+                                Next Lesson
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- --- SECTION 3: VISUALIZERS TAB --- -->
+            <section class="content-panel" id="panel-visualizers">
+                <div class="visualizers-container">
+                    
+                    <!-- Array Methods Visualizer -->
+                    <div class="visualizer-card">
+                        <div>
+                            <h2 class="card-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                                </svg>
+                                Array Methods Animator
+                            </h2>
+                            <p class="visualizer-desc">Arrays are list-like structures in JavaScript. Visualise how different built-in methods alter the structure and elements of an array. Watch elements interact in real-time!</p>
+                        </div>
+
+                        <!-- Canvas where nodes are rendered -->
+                        <div class="visualizer-canvas" id="array-visualizer-canvas">
+                            <div class="array-render-container" id="array-render-container">
+                                <!-- Element items dynamically spawned by visualizers.js -->
+                            </div>
+                            <div class="array-console-overlay" id="array-console-display">
+                                Array initialized: let arr = [12, 5, 8, 20];
+                            </div>
+                        </div>
+
+                        <!-- Interaction controls -->
+                        <div class="visualizer-controls">
+                            <button class="btn-outline" id="vis-arr-push">.push(rand)</button>
+                            <button class="btn-outline" id="vis-arr-pop">.pop()</button>
+                            <button class="btn-outline" id="vis-arr-map">.map(x => x * 2)</button>
+                            <button class="btn-outline" id="vis-arr-filter">.filter(x => x > 10)</button>
+                            <button class="btn-outline" id="vis-arr-reduce">.reduce((sum, x) => sum + x, 0)</button>
+                            <button class="btn-outline" id="vis-arr-reset" style="margin-left: auto; border-color: rgba(244,63,94,0.3); color: var(--danger);">Reset Array</button>
+                        </div>
+                    </div>
+
+                    <!-- Scope and Closures / Stack Visualizer -->
+                    <div class="visualizer-card">
+                        <div>
+                            <h2 class="card-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 7.5h-.75A2.25 2.25 0 004.5 9.75v7.5a2.25 2.25 0 002.25 2.25h10.5a2.25 2.25 0 002.25-2.25v-7.5a2.25 2.25 0 00-2.25-2.25h-.75m-6 3.75l3 3m0 0l3-3m-3 3V1.5m6 9h.008v.008H17.25V10.5z" />
+                                </svg>
+                                Scope & Closure Visualizer
+                            </h2>
+                            <p class="visualizer-desc">Learn how variables are looked up through the lexical scope chain. Run the simulation step-by-step to see the JavaScript Call Stack grow and shrink, and see which environment frame holds which variables.</p>
+                        </div>
+
+                        <!-- Canvas divided into stack (left) and scopes (right) -->
+                        <div class="visualizer-canvas">
+                            <div class="scope-render-container">
+                                <div>
+                                    <div style="font-size:0.75rem; text-align:center; margin-bottom:0.5rem; font-weight:700; color:var(--primary);">CALL STACK</div>
+                                    <div class="scope-stack-column" id="scope-stack-container">
+                                        <!-- Stack frames go here -->
+                                    </div>
+                                </div>
+                                <div class="scope-variables-column">
+                                    <div style="font-size:0.75rem; font-weight:700; color:var(--secondary);">LEXICAL ENVIRONMENTS (SCOPES)</div>
+                                    <div id="scope-environments-container" style="display:flex; flex-direction:column; gap:0.75rem;">
+                                        <!-- Lexical environment variable objects go here -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="array-console-overlay" id="scope-info-display">
+                                Click "Start Simulation" to trace execution contexts.
+                            </div>
+                        </div>
+
+                        <!-- Simulation runner toolbar -->
+                        <div class="visualizer-controls">
+                            <div class="sim-controls">
+                                <button class="btn-primary" id="scope-sim-play">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px;">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+                                    </svg>
+                                    Start Simulation
+                                </button>
+                                <button class="btn-outline" id="scope-sim-step" disabled>
+                                    Step Forward
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px;">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8.25V18a2.25 2.25 0 002.25 2.25h13.5A2.25 2.25 0 0021 18V8.25m-18 0V6a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 6v2.25m-18 0h18M5.25 6h.008v.008H5.25V6zM7.5 6h.008v.008H7.5V6zm2.25 0h.008v.008H9.75V6z" />
+                                    </svg>
+                                </button>
+                                <button class="btn-outline" id="scope-sim-reset" style="border-color: rgba(255,255,255,0.05);">Reset</button>
+                            </div>
+                            <div style="margin-left:auto; display:flex; align-items:center; gap:0.5rem; font-family:var(--font-code); font-size:0.75rem;">
+                                <span style="color:var(--text-muted);">Active Simulation:</span>
+                                <span style="color:var(--accent); font-weight:700;">Closure Scope Chain</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- --- SECTION 4: PLAYGROUND TAB --- -->
+            <section class="content-panel" id="panel-playground">
+                <div class="sandbox-grid">
+                    
+                    <!-- Code Editor Box -->
+                    <div class="editor-panel">
+                        <div class="panel-header">
+                            <span class="panel-header-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px; color:var(--primary);">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
+                                </svg>
+                                JavaScript Sandbox Editor
+                            </span>
+                            <select class="editor-select-template" id="playground-template-select">
+                                <option value="hello">Hello World (Basics)</option>
+                                <option value="math">Math Functions (Basics)</option>
+                                <option value="loops">Odd & Even (Control Flow)</option>
+                                <option value="patterns">Nested Star Patterns (Control Flow)</option>
+                                <option value="factorial">Factorial Calculator (Recursion)</option>
+                                <option value="array">Map and Filter (Data Structures)</option>
+                            </select>
+                        </div>
+                        <div class="editor-wrapper">
+                            <textarea class="editor-textarea" id="playground-editor" spellcheck="false" autocomplete="off">// Write your custom JavaScript code here
+let message = "Welcome to the JSOdyssey Sandbox!";
+console.log(message);
+
+function greet(user) {
+    return "Hello, " + user + "! Have fun coding.";
+}
+
+console.log(greet("Explorer"));
+</textarea>
+                        </div>
+                        <div class="panel-header" style="border-top: 1px solid var(--border-color); border-bottom: none; background: rgba(255,255,255,0.01);">
+                            <button class="btn-outline" id="playground-btn-clear" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Clear Console</button>
+                            <button class="btn-primary" id="playground-btn-run" style="padding: 0.5rem 1.25rem; font-size: 0.8rem;">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width:14px;height:14px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+                                </svg>
+                                Execute Script
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Output styled terminal -->
+                    <div class="console-panel">
+                        <div class="panel-header">
+                            <span class="panel-header-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px; color:var(--secondary);">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8.25V18a2.25 2.25 0 002.25 2.25h13.5A2.25 2.25 0 0021 18V8.25m-18 0V6a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 6v2.25m-18 0h18M5.25 6h.008v.008H5.25V6zM7.5 6h.008v.008H7.5V6zm2.25 0h.008v.008H9.75V6z" />
+                                </svg>
+                                Console Terminal
+                            </span>
+                            <span id="playground-exec-time" style="font-family:var(--font-code); font-size:0.75rem; color:var(--text-muted);">idle</span>
+                        </div>
+                        <div class="console-output" id="playground-console-output">
+                            <!-- Logs automatically injected by sandbox.js -->
+                            <div class="console-line">
+                                <span class="console-timestamp">[System]</span>
+                                <span class="console-log-result">Sandbox is ready for execution. Logs will print below.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- --- SECTION 5: CHALLENGE ARENA TAB --- -->
+            <section class="content-panel" id="panel-challenges">
+                <div class="challenge-grid">
+                    
+                    <!-- Left: Navigation list of challenges -->
+                    <div class="challenge-list" id="challenge-list-container">
+                        <!-- Injected dynamically via JS -->
+                    </div>
+
+                    <!-- Right: Workspace (Description, Code Editor, Test-Case evaluation) -->
+                    <div class="challenge-workspace-horizontal">
+                        
+                        <!-- Problem statement and test validations -->
+                        <div class="challenge-details-card">
+                            <div class="glass-card" style="padding: 1.25rem;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                                    <span class="lesson-breadcrumb" id="challenge-active-difficulty">Difficulty: Easy</span>
+                                    <span class="challenge-xp-badge" id="challenge-active-xp">+50 XP</span>
+                                </div>
+                                <h3 id="challenge-active-name" style="font-size:1.2rem; font-weight:800; margin-bottom:0.5rem;">Reverse a String</h3>
+                                <p id="challenge-active-desc" style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:1rem;">
+                                    Write a function `reverseString(str)` that takes a string input and returns it reversed. For example, `reverseString("hello")` should return `"olleh"`.
+                                </p>
+                            </div>
+
+                            <div class="test-cases-card">
+                                <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:0.75rem; text-transform:uppercase;">Validation test cases</div>
+                                <div id="challenge-test-cases-list">
+                                    <!-- Dynamic rows from challenge active data -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Editor and Run console panel -->
+                        <div class="editor-panel" style="height: 100%;">
+                            <div class="panel-header">
+                                <span class="panel-header-title" style="font-family:var(--font-code); font-size:0.8rem;">editor.js</span>
+                                <button class="btn-outline" id="challenge-btn-reset" style="padding: 0.25rem 0.5rem; font-size: 0.7rem;">Reset Code</button>
+                            </div>
+                            <div class="editor-wrapper" style="height: calc(100% - 100px);">
+                                <textarea class="editor-textarea" id="challenge-editor" spellcheck="false" autocomplete="off"></textarea>
+                            </div>
+                            <div class="panel-header" style="border-top: 1px solid var(--border-color); border-bottom: none; background: rgba(255,255,255,0.01); padding: 0.5rem 1rem;">
+                                <span id="challenge-feedback-status" style="font-size: 0.8rem; font-weight:700; color: var(--text-muted);">Ready to test</span>
+                                <button class="btn-primary" id="challenge-btn-submit" style="padding: 0.5rem 1.25rem; font-size: 0.8rem;">
+                                    Verify Solution
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Achievement Badge Notification Toast Overlay -->
+    <div id="achievement-toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="lesson.js"></script>
+    <script src="sandbox.js"></script>
+    <script src="visualizer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
